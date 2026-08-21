@@ -50,6 +50,16 @@ Open Claude Code and paste this. Claude does the rest.
 
 ### Step 2: Add to your repo so teammates get it (optional)
 
+One command from the gstack repo (or after a global install):
+
+```bash
+bin/project-integrate --host auto --dir /path/to/your/project
+```
+
+This vendors gstack into the project, runs setup, and adds a gstack section to `AGENTS.md` (Cursor Cloud / Codex / Gemini) and `CLAUDE.md` (Claude Code, when installed). Commit the vendored directory so `git clone` just works.
+
+Or paste this to Claude Code for manual integration:
+
 > Add gstack to this project: run **`cp -Rf ~/.claude/skills/gstack .claude/skills/gstack && rm -rf .claude/skills/gstack/.git && cd .claude/skills/gstack && ./setup`** then add a "gstack" section to this project's CLAUDE.md that says to use the /browse skill from gstack for all web browsing, never use mcp\_\_claude-in-chrome\_\_\* tools, lists the available skills: /office-hours, /plan-ceo-review, /plan-eng-review, /plan-design-review, /design-consultation, /design-shotgun, /design-html, /review, /ship, /land-and-deploy, /canary, /benchmark, /browse, /connect-chrome, /qa, /qa-only, /design-review, /setup-browser-cookies, /setup-deploy, /retro, /investigate, /document-release, /codex, /cso, /autoplan, /plan-devex-review, /devex-review, /careful, /freeze, /guard, /unfreeze, /gstack-upgrade, /learn, and tells Claude that if gstack skills aren't working, run `cd .claude/skills/gstack && ./setup` to build the binary and register skills.
 
 Real files get committed to your repo (not a submodule), so `git clone` just works. Everything lives inside `.claude/`. Nothing touches your PATH or runs in the background.
